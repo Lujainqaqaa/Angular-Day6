@@ -1,0 +1,22 @@
+.overview,
+.card {
+  background-color: white;
+  border: 1px solid #ddd;
+  padding: 15px;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.card {
+  width: 230px;
+}
+
+.card img {
+  width: 100%;
+  height: 130px;
+  object-fit: contain;
+}

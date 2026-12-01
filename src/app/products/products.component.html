@@ -1,0 +1,28 @@
+<h1>Products</h1>
+<div class="grid">
+  @for (product of products; track product.id) {
+    <article class="card">
+      @if (product.image) {
+        <img [src]="product.image" [alt]="product.name">
+      }
+      <h2>{{ product.name }}</h2>
+      <p>{{ product.price | currency }} · {{ product.category }}</p>
+      <p>
+        @if (product.isAvailable) {
+          <span class="badge available">In stock</span>
+        } @else {
+          <span class="badge">Out of stock</span>
+        }
+        @if (product.discount > 0) {
+          <span class="badge discount">{{ product.discount }}% off</span>
+        }
+      </p>
+      <div class="actions">
+        <a [routerLink]="['/products', product.id]">View Details</a>
+        <button type="button" class="delete" [attr.aria-label]="'Delete ' + product.name" (click)="deleteProduct(product.id)">Delete</button>
+      </div>
+    </article>
+  } @empty {
+    <p>No products yet. <a routerLink="/add-product">Add a product</a>.</p>
+  }
+</div>

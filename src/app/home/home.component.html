@@ -1,0 +1,19 @@
+<section class="overview" aria-label="ElectroShop overview">
+  <h1>ElectroShop Overview</h1>
+  <p>{{ count.total }} Total Products <span aria-hidden="true">·</span> {{ count.available }} Available Products</p>
+</section>
+<h2>Featured Products</h2>
+<div class="grid">
+  @for (product of featured; track product.id) {
+    <article class="card">
+      @if (product.image) {
+        <img [src]="product.image" [alt]="product.name">
+      }
+      <h3>{{ product.name }}</h3>
+      <p>{{ product.price | currency }}</p>
+      <a [routerLink]="['/products', product.id]">View Details</a>
+    </article>
+  } @empty {
+    <p>No products available.</p>
+  }
+</div>

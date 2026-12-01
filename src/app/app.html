@@ -1,0 +1,11 @@
+<header class="site-header">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="brand" routerLink="/">ElectroShop</a>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">Home</a>
+    <a routerLink="/products" routerLinkActive="active" ariaCurrentWhenActive="page">Products</a>
+    <a routerLink="/add-product" routerLinkActive="active" ariaCurrentWhenActive="page">Add Product</a>
+  </nav>
+</header>
+<main class="page">
+  <router-outlet />
+</main>

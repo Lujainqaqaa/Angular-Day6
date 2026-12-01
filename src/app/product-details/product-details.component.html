@@ -1,0 +1,18 @@
+<a routerLink="/products">Back to Products</a>
+@if (product; as item) {
+  <article class="card details">
+    @if (item.image) {
+      <img [src]="item.image" [alt]="item.name">
+    }
+    <div>
+      <h1>{{ item.name }}</h1>
+      <p>{{ item.description }}</p>
+      <p>Category: {{ item.category }}</p>
+      <p>Price: {{ item.price | currency }}</p>
+      <p>{{ item.isAvailable ? 'In stock' : 'Out of stock' }}</p>
+      <p>Discount: {{ item.discount }}%</p>
+    </div>
+  </article>
+} @else {
+  <h1>Product not found</h1>
+}

@@ -1,0 +1,11 @@
+<h1>Add Product</h1>
+<form class="card product-form" #productForm="ngForm" (ngSubmit)="addProduct(productForm)">
+  <label>Product Name <input name="name" [(ngModel)]="form.name" required></label>
+  <label>Description <textarea name="description" [(ngModel)]="form.description" required></textarea></label>
+  <label>Price <input name="price" type="number" min="0" step="0.01" [(ngModel)]="form.price" required></label>
+  <label>Category <input name="category" [(ngModel)]="form.category" required></label>
+  <label>Image URL <input name="image" type="url" [(ngModel)]="form.image" placeholder="https://example.com/image.jpg"></label>
+  <label class="checkbox"><input name="isAvailable" type="checkbox" [(ngModel)]="form.isAvailable"> In stock</label>
+  <label>Discount (%) <input name="discount" type="number" min="0" max="100" [(ngModel)]="form.discount" required></label>
+  <button type="submit" [disabled]="productForm.invalid || !form.name.trim() || !form.description.trim() || !form.category.trim()">Add Product</button>
+</form>
